@@ -1,6 +1,6 @@
 # API Routes
 
-* Cart
+* [[Cart|API Cart]]
 * Categories
 * Orders
 * Products
