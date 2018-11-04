@@ -21,17 +21,22 @@
 #### Access
 * Only admin users
 #### Expected Input
-* :orderId in API link much be equal to order which is getting editted
-* ```javascript req.body = { 
+* No additional input required
 #### Expected Output
 * Return's an object with structure:
-* ```javascript 
+```javascript 
     id: #,
     products: [{
         id: #,
         quantity: #
     }],
-    userId: #
+    userId: # 
 ```
 #### Data Sanitation / Validation
-(need to add) Checks if there is a user is logged in. If not, send backs status 400
+Checks if there is a user is logged in. If not, send backs status 400
+
+
+## PUT
+
+
+## POST
