@@ -54,8 +54,9 @@ Checks if there is a user is logged in. If not, send backs status 401 (Unauthori
 #### Access
 * Only admin users 
 #### Expected Input
-req.params.orderId = order Id being updated
-requires a req.body of the following format:
+*req.params.orderId = order Id being updated
+
+*requires a req.body of the following format:
 ```javascript
 req.body = {status: 'new status string'}
 ```
@@ -82,53 +83,3 @@ req.body = {status: 'new status string'}
 #### Data Sanitation / Validation
 Checks if there is a user is logged in. If not, send backs status 400
 Checks if the item is already in the user's cart. If so, it just adds to the existing quantity
-
-### /api/cart/remove
-#### Usage
-* Used to remove an item to a user's cart
-#### Access
-* Only logged in users
-#### Expected Input
-requires a req.body of the following format:
-```javascript
-req.body = {id: #}
-```
-#### Expected Output
-* Return's the updated cart which has the following structure:
-```javascript 
-    id: #,
-    products: [{
-        id: #,
-        quantity: #
-    }],
-    userId: # 
-```
-#### Data Sanitation / Validation
-Checks if there is a user is logged in. If not, send backs status 400
-Checks if the item is not in the user's cart, if not makes no changes and returns cart
-
-### /api/cart/quantity
-#### Usage
-* Used to update item's quantity in cart to req.body.quantity
-#### Access
-* Only logged in users
-#### Expected Input
-requires a req.body of the following format:
-```javascript
-req.body = {id: #, quantity: #}
-```
-#### Expected Output
-* Return's the updated cart which has the following structure:
-```javascript 
-    id: #,
-    products: [{
-        id: #,
-        quantity: #
-    }],
-    userId: # 
-```
-#### Data Sanitation / Validation
-Checks if there is a user is logged in. If not, send backs status 400
-Checks if the item is not in the user's cart. If it's not in the cart, it adds the quantity
-
-
