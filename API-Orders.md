@@ -1,9 +1,11 @@
 # Routes
+
 * GET
   * /api/orders - get all orders for user
 
 * PUT
-  * /api/orders/:orderId - update a status order
+  * /api/orders/:orderId - update a status order **Admins Only**
+
 *POST
   * /api/orders/test  - add an order with no data validation. **For Unit Tests Only**
   * /api/orders/ - add an order with data validation. 
@@ -12,47 +14,70 @@
 
 ## GET
 
-### /api/cart/
+### /api/orders/
 #### Usage
-* Used to retrieve the current cart. It creates an empty cart for the user id they do not have one
+* Used to retrieve all the orders for a user
 #### Access
 * Only logged in users
 #### Expected Input
 * No additional input required
 #### Expected Output
-* Return's an object (ordered by id) with structure:
+* Return's an array of objects with structure:
 ```javascript 
+[
+  {
     id: #,
-    products: [{
-        id: #,
-        quantity: #
-    }],
-    userId: # 
+    status: 'string'
+    products: [
+      {
+        id: #, //references the product id
+        price: #, //price at time of purchase
+        quantity: #,
+      }
+    ],
+    address": 'string',
+    zip: 'string',
+    city: 'string',
+    state: 'string',
+    userId: # //added from model associations
+  },
+]
 ```
 #### Data Sanitation / Validation
-Checks if there is a user is logged in. If not, send backs status 400
+Checks if there is a user is logged in. If not, send backs status 401 (Unauthorized) 
 
 
 ## PUT
-### /api/cart/add
+### /api/orders/:orderId
 #### Usage
-* Used to add an item to a user's cart
+* Update order status
 #### Access
-* Only logged in users
+* Only admin users 
 #### Expected Input
+req.params.orderId = order Id being updated
 requires a req.body of the following format:
 ```javascript
-req.body = {id: #, quantity: #}
+req.body = {status: 'new status string'}
 ```
 #### Expected Output
-* Return's the updated cart which has the following structure:
+* Return's the updated order object which has the following structure:
 ```javascript 
+   {
     id: #,
-    products: [{
-        id: #,
-        quantity: #
-    }],
-    userId: # 
+    status: 'string'
+    products: [
+      {
+        id: #, //references the product id
+        price: #, //price at time of purchase
+        quantity: #,
+      }
+    ],
+    address": 'string',
+    zip: 'string',
+    city: 'string',
+    state: 'string',
+    userId: # //added from model associations
+  },
 ```
 #### Data Sanitation / Validation
 Checks if there is a user is logged in. If not, send backs status 400
