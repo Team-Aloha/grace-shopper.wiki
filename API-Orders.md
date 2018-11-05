@@ -6,7 +6,7 @@
 * PUT
   * /api/orders/:orderId - update a status order **Admins Only**
 
-*POST
+* POST
   * /api/orders/test  - add an order with no data validation. **For Unit Tests Only**
   * /api/orders/ - add an order with data validation. 
 
@@ -35,7 +35,7 @@
         quantity: #,
       }
     ],
-    address": 'string',
+    address: 'string',
     zip: 'string',
     city: 'string',
     state: 'string',
@@ -72,7 +72,7 @@ req.body = {status: 'new status string'}
         quantity: #,
       }
     ],
-    address": 'string',
+    address: 'string',
     zip: 'string',
     city: 'string',
     state: 'string',
