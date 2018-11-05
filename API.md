@@ -2,6 +2,6 @@
 
 * [[Cart|API Cart]]
 * [[Categories|API Categories]]
-* Orders
+* [[Orders|API Orders]]
 * Products
 * Users
