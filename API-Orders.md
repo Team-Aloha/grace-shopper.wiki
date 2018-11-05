@@ -125,6 +125,7 @@ req.body = {
     userId: # //added from model associations
   }
 ```
+
 #### Data Sanitation / Validation
 Checks if the environment is 'test'. Does no validation with order quantity
 
@@ -146,6 +147,7 @@ req.body = {
     ]
 }
 ```
+
 #### Expected Output
 * Return's an object of the following structure:
 ```javascript 
@@ -153,6 +155,7 @@ req.body = {
   status: "string" //fail or success
   message: [] //array of error messages if fail or an array of products ordered w/ their ID, quantity, and current price
 }
+```
 
 #### Data Sanitation / Validation
 The following steps are taken while creating an order
