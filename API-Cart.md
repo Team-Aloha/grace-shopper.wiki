@@ -23,7 +23,7 @@
 #### Expected Input
 * No additional input required
 #### Expected Output
-* Return's an object with structure:
+* Return's an object (ordered by id) with structure:
 ```javascript 
     id: #,
     products: [{
