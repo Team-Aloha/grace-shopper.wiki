@@ -128,3 +128,58 @@ req.body = {
 #### Data Sanitation / Validation
 Checks if the environment is 'test'. Does no validation with order quantity
 
+### /api/orders/
+#### Usage
+* Used to insert an order after verifying that it is a valid order
+#### Access
+* Can be accessed by anyone (logged in or guest)
+#### Expected Input
+* Expects req.body of the following structure:
+```javascript
+req.body = {
+ products: [
+      {
+        id: #, //references the product id
+        price: #, //price at time of purchase
+        quantity: #,
+      }
+    ]
+}
+```
+#### Expected Output
+* Return's an object of the following structure:
+```javascript 
+{
+  status: "string" //fail or success
+  message: [] //array of error messages if fail or an array of products ordered w/ their ID, quantity, and current price
+}
+
+#### Data Sanitation / Validation
+The following steps are taken while creating an order
+1. Check if the order contains any products. If there are no products, return
+```javascript
+{
+  status: 'fail',
+  message: 'No blank orders'
+}
+```
+2. Find the current price for all products in order and simultaneously check if there are enough quantity of products to order
+
+3. If there are not enough quantity of item, return
+```javascript
+{
+  status: 'fail',
+  message: ['There are not enough PRODUCT_TITLE in stock'] //array of all items not in stock
+}
+```
+4. If we got here, it is a valid order. If there is a logged in user, empty their cart and create an order with the user ID set at userId. If they are a guest, create an order with userId=null
+
+5. If there was a failure, send back status 400 with the aforementioned error object
+
+6. If success, send back status 200 with object
+```javascript
+{
+  status: 'success',
+  message: [] //array of items ordered
+}
+```
